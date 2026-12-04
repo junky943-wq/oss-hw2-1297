@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Show info
+        run: |
+          echo "NAME=${{ vars.NAME }}"
+          echo "SID4=${{ vars.SID4 }}"
+          echo "Actor=${{ github.actor }}"
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run tests
+        run: |
+          python -m unittest discover -v
